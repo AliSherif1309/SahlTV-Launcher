@@ -55,7 +55,7 @@ internal fun MainActivity.applyFlexibleDashboardCards() {
             val card = cards[key] ?: continue
             row.addView(card, LinearLayout.LayoutParams(
                 if (two) 0 else LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT,
+                if (two) LinearLayout.LayoutParams.MATCH_PARENT else LinearLayout.LayoutParams.WRAP_CONTENT,
                 if (two) 1f else 0f
             ).apply { if (index > 0) marginStart = dp(12) })
         }

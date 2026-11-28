@@ -90,10 +90,10 @@ internal fun MainActivity.iconLabel(kind: Int, text: String) = LinearLayout(this
 internal fun MainActivity.small(text: String, color: Int = MUTED) = TextView(this).apply { this.text = text; textSize = 13f; setTextColor(color); maxLines = 1 }
 
 internal fun MainActivity.buildPanel(): LinearLayout {
-    val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(4), dp(8), dp(4), dp(2)); clipChildren = false; clipToPadding = false }
+    val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(4), 0, 0); clipChildren = false; clipToPadding = false }
 
     // row 1: next prayer + countdown, then the five prayers
-    prayRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false }
+    prayRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
     val hero = card(true) { prayerDialog() }.apply { minimumHeight = dp(82) }
     val a = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     val lbl = iconLabel(GoldIcon.MOSQUE, t("Next prayer", "الصلاة القادمة")); nextLabelTv = lbl.getChildAt(1) as TextView
@@ -110,12 +110,12 @@ internal fun MainActivity.buildPanel(): LinearLayout {
     }
     b.addView(nextCountTv)
     hero.addView(b, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
-    prayRow.addView(hero, LinearLayout.LayoutParams(0, WRAP_CONTENT, 0.42f))
+    prayRow.addView(hero, LinearLayout.LayoutParams(0, MATCH_PARENT, 0.42f))
 
     val strip = card(false) { prayerDialog() }.apply { setPadding(dp(6), dp(6), dp(6), dp(6)); minimumHeight = dp(82) }
     val stripIcons = intArrayOf(GoldIcon.FAJR, GoldIcon.SUN, GoldIcon.DHUHR, GoldIcon.ASR, GoldIcon.MAGHRIB, GoldIcon.ISHA)
     for (i in 0 until 6) {
-        val cell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
+        val cell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(dp(2), dp(4), dp(2), dp(4)) }
         cell.addView(GoldIcon(this, stripIcons[i], GOLD), LinearLayout.LayoutParams(dp(18), dp(18)).apply { bottomMargin = dp(2) })
         val n = TextView(this).apply { textSize = 12.5f; setTextColor(MUTED); gravity = Gravity.CENTER; maxLines = 1 }
         val tm = TextView(this).apply { textSize = 15.5f; setTextColor(TEXT); setTypeface(typeface, Typeface.BOLD); gravity = Gravity.CENTER; maxLines = 1 }
@@ -123,11 +123,11 @@ internal fun MainActivity.buildPanel(): LinearLayout {
         cellBoxes.add(cell); cellNames.add(n); cellTimes.add(tm)
         strip.addView(cell, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
     }
-    prayRow.addView(strip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 0.58f).apply { marginStart = dp(12) })
-    col.addView(prayRow)
+    prayRow.addView(strip, LinearLayout.LayoutParams(0, MATCH_PARENT, 0.58f).apply { marginStart = dp(12) })
+    col.addView(prayRow, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(12) })
 
     // row 2: Ramadan / Hijri occasions, and the next Sunnah fast
-    val row2 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(8), 0, 0); clipChildren = false }
+    val row2 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
     ramCard = card(false) { islamicDatesDialog() }
     ramCard.addView(GoldIcon(this, GoldIcon.LANTERN, GOLD), LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(14) })
     val rc = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -136,7 +136,7 @@ internal fun MainActivity.buildPanel(): LinearLayout {
     rc.addView(ramTitle); rc.addView(ramSub)
     ramCard.addView(rc, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
     ramCard.minimumHeight = dp(64)
-    row2.addView(ramCard, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+    row2.addView(ramCard, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
 
     fastCard = card(false) { fastDialog() }
     fastCard.addView(GoldIcon(this, GoldIcon.DATES, GOLD), LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(14) })
@@ -146,7 +146,7 @@ internal fun MainActivity.buildPanel(): LinearLayout {
     fc.addView(fastTitle); fc.addView(fastSub)
     fastCard.addView(fc, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
     fastCard.minimumHeight = dp(64)
-    row2.addView(fastCard, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = dp(12) })
+    row2.addView(fastCard, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { marginStart = dp(12) })
     // morning adhkar after Fajr, evening adhkar after Asr: a third card in the same row (no extra height)
     adhkarCard = card(true) { openAdhkar() }.apply { visibility = View.GONE; minimumHeight = dp(46) }
     adhkarCard.addView(GoldIcon(this, GoldIcon.BOOK, GOLD), LinearLayout.LayoutParams(dp(30), dp(30)).apply { marginEnd = dp(12) })
@@ -156,8 +156,8 @@ internal fun MainActivity.buildPanel(): LinearLayout {
     adhkarSub = TextView(this).apply { textSize = 14f; setTextColor(MUTED); maxLines = 2 }
     adhkarTexts.addView(adhkarSub)
     adhkarCard.addView(adhkarTexts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-    row2.addView(adhkarCard, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = dp(12) })
-    col.addView(row2)
+    row2.addView(adhkarCard, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { marginStart = dp(12) })
+    col.addView(row2, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(12) })
 
     // row 3: Ayah of the day (text copied unchanged from the verified Quran text at build time)
     ayahCard = card(false) { openAyah() }.apply { setPadding(dp(18), dp(10), dp(18), dp(10)) }
@@ -175,7 +175,7 @@ internal fun MainActivity.buildPanel(): LinearLayout {
     ayahRef = small("", MUTED)
     ac.addView(ayahRef)
     ayahCard.addView(ac, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-    col.addView(ayahCard, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
+    col.addView(ayahCard, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(12) })
 
     // What's new: shown for two days after an update
     newsCard = card(true) { whatsNewDialog() }.apply { setPadding(dp(18), dp(10), dp(18), dp(10)); tag = "glow" }

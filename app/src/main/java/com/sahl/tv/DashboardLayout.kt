@@ -59,7 +59,9 @@ internal fun MainActivity.applyDashboardCardPreferences() {
         val insertAt = original.map { parent.indexOfChild(it) }.filter { it >= 0 }.minOrNull() ?: 0
         original.forEach { parent.removeView(it) }
         entries.forEachIndexed { index, (_, v) ->
-            parent.addView(v, (insertAt + index).coerceAtMost(parent.childCount), params[v])
+            val lp = params[v]
+            if (parent === panel) (lp as? LinearLayout.LayoutParams)?.apply { topMargin = 0; bottomMargin = dp(12) }
+            parent.addView(v, (insertAt + index).coerceAtMost(parent.childCount), lp)
         }
     }
 }

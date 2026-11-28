@@ -1,6 +1,7 @@
 {
-  "version": "1.27.15",
+  "version": "1.27.16",
   "en": [
+    "Fixed TV edge clipping on focused cards, expanded overscan safe-area margins, and unified dashboard card spacing and row heights.",
     "Live HH:MM:SS prayer countdown, full-width All apps grid, spotlight focus without white, and safe-area top/bottom padding.",
     "Refined Sahl Gold spotlight focus without white borders and kept top-bar buttons and grid edges inside the TV safe area.",
     "Added TV-scoped Sahl Union data providers for prayer times, preferences, files, and timer state.",
@@ -23,6 +24,7 @@
     "Floating timer with optional cross-app overlay and improved Arabic prayer overlays"
   ],
   "ar": [
+    "إصلاح قص الحواف عند التركيز على البطاقات، وتوسيع هوامش أمان التلفاز، وتوحيد مسافات وارتفاعات بطاقات اللوحة العلوية.",
     "عدّاد صلاة مباشر بالساعات والدقائق والثواني، وتمديد شبكة كل التطبيقات بعرض الشاشة، وتمييز التركيز بدون إطارات بيضاء مع هوامش أمان علوية وسفلية.",
     "تحسين تمييز التركيز الذهبي بدون حدود بيضاء مع إبقاء أزرار الشريط العلوي والشبكة داخل حدود شاشة التلفاز.",
     "إضافة موفّري بيانات اتحاد سهل للتلفاز لمواقيت الصلاة والإعدادات والملفات وحالة المؤقت.",
