@@ -57,8 +57,12 @@ import com.sahl.tv.MainActivity.*
 // Top bar: clock, dates, weather slot and the round quick buttons.  (part of the Sahl TV home screen, split out of MainActivity)
 
 internal fun MainActivity.buildTopBar(): View {
-    val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
-    val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    val bar = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(48), dp(4), dp(48), dp(2))
+        clipChildren = false; clipToPadding = false
+    }
+    val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
     // one line only: the clock shrinks a little instead of wrapping (the column is shared with the weather and buttons)
     clockTv = TextView(this).apply { textSize = 56f; setTextColor(Color.WHITE); typeface = Fonts.get(2); includeFontPadding = false
         setShadowLayer(14f, 0f, 2f, Color.argb(220, 0, 0, 0)); fontFeatureSettings = "tnum"; maxLines = 1
@@ -68,7 +72,7 @@ internal fun MainActivity.buildTopBar(): View {
     hijriTv = TextView(this).apply { textSize = 18f; setTextColor(GOLD); typeface = Fonts.display(false); setPadding(0, dp(1), 0, 0); setShadowLayer(8f, 0f, 1f, Color.BLACK)
         maxLines = 1; setAutoSizeTextTypeUniformWithConfiguration(11, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP) }
     prayerTv = TextView(this).apply { textSize = 15f; setTextColor(ACCENT); visibility = View.GONE }
-    val hRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+    val hRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
     hRow.addView(GoldIcon(this, GoldIcon.CRESCENT, GOLD), LinearLayout.LayoutParams(dp(16), dp(16)).apply { marginEnd = dp(6) })
     hRow.addView(hijriTv, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
     left.addView(clockTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)); left.addView(dateTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)); left.addView(hRow, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))

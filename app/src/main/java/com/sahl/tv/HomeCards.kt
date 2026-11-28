@@ -100,10 +100,10 @@ internal fun MainActivity.whatsNewDialog() {
 }
 
 internal fun MainActivity.buildWeather(): View {
-    wxBox = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+    wxBox = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
     wxIcon = GoldIcon(this, GoldIcon.SUN, GOLD)
     wxBox.addView(wxIcon, LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(10) })
-    val c = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    val c = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
     wxTemp = TextView(this).apply { textSize = 28f; setTextColor(Color.WHITE); setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)); includeFontPadding = false; setShadowLayer(10f, 0f, 1f, Color.BLACK) }
     wxLine = TextView(this).apply { textSize = 13f; setTextColor(Color.parseColor("#DCE6E2")); setShadowLayer(6f, 0f, 1f, Color.BLACK); maxLines = 1 }
     qaLine = TextView(this).apply { textSize = 13f; setTextColor(GOLD); setShadowLayer(6f, 0f, 1f, Color.BLACK); maxLines = 1 }

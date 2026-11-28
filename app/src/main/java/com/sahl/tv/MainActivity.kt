@@ -195,23 +195,24 @@ class MainActivity : Activity(), RemoteServer.Host {
         Diagnostics.onCreate()
         Prayer.load(this)
         val root = FrameLayout(this).also { rootFrame = it }.apply {
+            clipChildren = false; clipToPadding = false
             background = if (islamic) makeBackdrop(wantedBg()) else GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(BG_TOP, BG_BOTTOM)).also { bgKey = "classic" }
         }
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutDirection = if (ar) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
-            setPadding(dp(48), dp(24), dp(48), dp(20))   // TV safe area on all 4 sides
+            setPadding(0, dp(28), 0, 0)   // TV safe area at top; horizontal safe gutter lives in child rows/scroll
             clipChildren = false; clipToPadding = false
         }
         col.addView(buildTopBar())
         col.addView(buildNowBar())
         content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(48)); clipChildren = false; clipToPadding = false
+            orientation = LinearLayout.VERTICAL; setPadding(0, dp(4), 0, dp(40)); clipChildren = false; clipToPadding = false
         }
         scroll = ScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             isSmoothScrollingEnabled = true
-            setPadding(0, dp(6), 0, dp(12))
+            setPadding(dp(48), dp(12), dp(48), dp(28))
             clipToPadding = false; clipChildren = false
             addView(content)
         }

@@ -59,6 +59,7 @@ import com.sahl.tv.MainActivity.*
 internal fun MainActivity.buildNowBar(): View {
     nowBar = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        clipChildren = false; clipToPadding = false
         setPaddingRelative(dp(14), dp(8), dp(8), dp(8))
         background = GradientDrawable().apply { setColor(Color.parseColor("#22FFFFFF")); cornerRadius = dp(14).toFloat() }
         visibility = View.GONE
@@ -75,7 +76,7 @@ internal fun MainActivity.buildNowBar(): View {
     nowBar.addView(pill(t("Open", "فتح")) {
         controller?.packageName?.let { pkg -> apps[pkg]?.let { launch(it) } }
     }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginStart = dp(8) })
-    val wrap = LinearLayout(this).apply { setPadding(0, dp(12), 0, 0) }
+    val wrap = LinearLayout(this).apply { setPadding(dp(48), dp(10), dp(48), 0); clipChildren = false; clipToPadding = false }
     wrap.addView(nowBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
     return wrap
 }

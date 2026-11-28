@@ -166,9 +166,9 @@ internal fun MainActivity.showSettings() {
     }
     val list = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL; layoutDirection = if (ar) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
-        setPadding(dp(8), dp(28), dp(8), dp(40)); clipChildren = false; clipToPadding = false
+        setPadding(dp(16), dp(32), dp(16), dp(44)); clipChildren = false; clipToPadding = false
     }
-    val sc = ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipToPadding = false; addView(list) }
+    val sc = ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipToPadding = false; clipChildren = false; addView(list) }
     val w = minOf(dp(780), resources.displayMetrics.widthPixels - dp(96))
     overlay.addView(sc, FrameLayout.LayoutParams(w, MATCH_PARENT, Gravity.CENTER_HORIZONTAL))
     rootFrame.addView(overlay, rootFrame.childCount - 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))   // below the night dimmer
@@ -222,7 +222,7 @@ internal fun MainActivity.fillSettings() {
         })
     }
     list.addView(search, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-    val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
     settingsResults = results
     list.addView(results)
     fillSettingsResults()
