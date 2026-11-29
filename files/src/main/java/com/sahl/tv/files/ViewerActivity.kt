@@ -61,6 +61,7 @@ class ViewerActivity : Activity() {
         root.addView(sc)
         root.addView(label(f.name, 14f, C.MUTED).apply { setPadding(dp(56), dp(8), dp(56), 0) }, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
         setContentView(root)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(root)
         sc.requestFocus()
         exec.execute {
             val s = try { f.readText(Charsets.UTF_8) } catch (_: Exception) { null }
@@ -82,6 +83,19 @@ class ViewerActivity : Activity() {
         root.addView(img)
         root.addView(caption, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(24) })
         setContentView(root)
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val (l, _, r, b) = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                val ins = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+                intArrayOf(ins.left, ins.top, ins.right, ins.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                intArrayOf(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+            }
+            (caption.layoutParams as FrameLayout.LayoutParams).apply { leftMargin = l; rightMargin = r; bottomMargin = dp(24) + b }
+            caption.requestLayout()
+            insets
+        }
+        root.requestApplyInsets()
         val exts = setOf("jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif")
         val all = (f.parentFile?.listFiles() ?: arrayOf(f)).filter { it.isFile && it.extension.lowercase() in exts && !it.name.startsWith(".") }
         pics = if (intent.getIntExtra("sort", 0) == 1) all.sortedByDescending { it.lastModified() } else all.sortedBy { it.name.lowercase() }

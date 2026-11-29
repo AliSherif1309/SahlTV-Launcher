@@ -93,6 +93,7 @@ class FilesActivity : Activity() {
         right.addView(listBox, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         root.addView(right, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
         setContentView(root)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(root)
 
         list.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ -> items.getOrNull(pos)?.let { open(it) } }
         list.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ -> items.getOrNull(pos)?.let { itemMenu(it) }; true }

@@ -223,6 +223,7 @@ class MainActivity : Activity(), RemoteServer.Host {
         dimView = View(this).apply { setBackgroundColor(Color.BLACK); alpha = 0f }
         root.addView(dimView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setContentView(root)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(root, includeIme = true)
         // the whole window follows the launcher language (it can differ from the system language)
         window.decorView.layoutDirection = if (ar) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
         Diagnostics.watchFirstFrame(this)

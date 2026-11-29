@@ -40,7 +40,9 @@ class TimerActivity : Activity() {
             setPadding(dp(40), dp(20), dp(40), dp(24)); background = backdrop()
             layoutDirection = uiDirection()
         }
-        setContentView(ScrollView(this).apply { isFillViewport = true; addView(content) })
+        val sv = ScrollView(this).apply { isFillViewport = true; clipToPadding = false; addView(content) }
+        setContentView(sv)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(sv)
         content.addView(label(t("Sahl Timer", "سهل · المؤقت"), 28f, C.GOLD, true))
         subtitle = label("", 16f, C.MUTED); content.addView(subtitle)
         fun row(): LinearLayout = LinearLayout(this).apply {

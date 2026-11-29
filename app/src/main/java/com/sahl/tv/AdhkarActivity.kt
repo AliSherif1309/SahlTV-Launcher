@@ -73,6 +73,7 @@ class AdhkarActivity : Activity() {
         col.addView(source); col.addView(hint)
         root.addView(col)
         setContentView(root)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(root)
         // continue where you stopped today
         val saved = prefs.getString(progressKey(kind), "0:0")!!.split(":")
         index = saved.getOrNull(0)?.toIntOrNull()?.coerceIn(0, items.length() - 1) ?: 0
