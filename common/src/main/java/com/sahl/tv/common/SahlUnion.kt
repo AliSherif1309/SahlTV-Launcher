@@ -52,6 +52,25 @@ object SahlUnion {
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler(app, prev))
     }
 
+    fun applySafeInsets(view: android.view.View, includeIme: Boolean = false) {
+        val l = view.paddingLeft; val t = view.paddingTop; val r = view.paddingRight; val b = view.paddingBottom
+        view.setOnApplyWindowInsetsListener { v, insets ->
+            val (il, it, ir, ib) = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                val mask = android.view.WindowInsets.Type.systemBars() or
+                    android.view.WindowInsets.Type.displayCutout() or
+                    (if (includeIme) android.view.WindowInsets.Type.ime() else 0)
+                val ins = insets.getInsets(mask)
+                intArrayOf(ins.left, ins.top, ins.right, ins.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                intArrayOf(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+            }
+            v.setPadding(l + il, t + it, r + ir, b + ib)
+            insets
+        }
+        view.requestApplyInsets()
+    }
+
     private class CrashHandler(
         private val app: Context,
         private val prev: Thread.UncaughtExceptionHandler?
@@ -81,8 +100,9 @@ class SahlCrashActivity : Activity() {
         val log = intent.getStringExtra("log") ?: "No report"
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(48, 48, 48, 48)
+            setPadding(48, 24, 48, 48)
         }
+        SahlUnion.applySafeInsets(box)
         box.addView(TextView(this).apply { text = "Sahl TV crash report"; textSize = 22f })
         box.addView(Button(this).apply {
             text = "Copy report"

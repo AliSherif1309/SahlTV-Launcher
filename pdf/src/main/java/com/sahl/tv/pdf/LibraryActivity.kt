@@ -51,6 +51,7 @@ class LibraryActivity : Activity() {
         }
         scroll = ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipToPadding = false; clipChildren = false; isFillViewport = true; addView(col) }
         setContentView(scroll)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(scroll)
         if (!Storage.granted(this) && !prefs.getBoolean("askedFiles", false)) {
             prefs.edit().putBoolean("askedFiles", true).apply(); Storage.ask(this)
         }

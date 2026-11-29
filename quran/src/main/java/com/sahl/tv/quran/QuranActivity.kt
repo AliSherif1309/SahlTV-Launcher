@@ -180,6 +180,7 @@ class QuranActivity : Activity() {
         }
         frame.addView(noteTv, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(6) })
         setContentView(frame)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(frame)
         applyTheme()
 
         // opened from the launcher's "Ayah of the day": go straight to that verse

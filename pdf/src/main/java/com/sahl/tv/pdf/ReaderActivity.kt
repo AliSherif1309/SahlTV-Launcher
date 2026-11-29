@@ -62,6 +62,20 @@ class ReaderActivity : Activity() {
         (bar as FrameLayout).addView(barFill, FrameLayout.LayoutParams(0, -1))
         root.addView(bar, FrameLayout.LayoutParams(-1, dp(4), Gravity.BOTTOM))
         setContentView(root)
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val (l, _, r, b) = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                val ins = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+                intArrayOf(ins.left, ins.top, ins.right, ins.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                intArrayOf(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+            }
+            (info.layoutParams as FrameLayout.LayoutParams).apply { leftMargin = l; rightMargin = r; bottomMargin = dp(22) + b }
+            (bar.layoutParams as FrameLayout.LayoutParams).apply { leftMargin = l; rightMargin = r; bottomMargin = b }
+            info.requestLayout(); bar.requestLayout()
+            insets
+        }
+        root.requestApplyInsets()
         if (!openFromIntent()) { toast(t("Could not open this PDF", "تعذّر فتح ملف PDF هذا")); finish(); return }
         view.post { show(first = true) }
     }

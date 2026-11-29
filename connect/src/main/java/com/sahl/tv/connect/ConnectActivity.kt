@@ -53,6 +53,7 @@ class ConnectActivity : Activity() {
         val scroll = ScrollView(this).apply { background = backdrop(); isFillViewport = true }
         column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(22), dp(26), dp(22), dp(32)) }
         scroll.addView(column); setContentView(scroll)
+        com.sahl.tv.common.SahlUnion.applySafeInsets(scroll, includeIme = true)
         column.addView(text("Sahl Connect", 30f).apply { setTextColor(C.GOLD) })
         status = text(if (identity == null) "Your phone, connected to the main Sahl TV launcher." else "TV ${identity!!.getString("host")} · tap Refresh to connect")
         column.addView(status)
