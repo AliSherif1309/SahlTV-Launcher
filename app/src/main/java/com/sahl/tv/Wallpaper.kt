@@ -74,32 +74,54 @@ internal fun MainActivity.makeBackdrop(id: String): android.graphics.drawable.Dr
     return (if (id == "drawn") drawn else PhotoBackdrop(this, "bg_$id.jpg", bgDim, drawn)).also { currentBase = it; currentSeason = null }
 }
 
+internal fun MainActivity.makeClassicBackdrop(): android.graphics.drawable.Drawable {
+    bgKey = "classic"
+    return GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(BG_TOP, BG_BOTTOM)).also {
+        currentBase = it
+        currentSeason = null
+    }
+}
+
 private var currentBase: android.graphics.drawable.Drawable? = null
 private var currentSeason: String? = null
 
-/** Picks the photo (only rebuilt when it changes) and adds or removes the seasonal decoration on top of it. */
+/** Picks the photo (only rebuilt when it changes) and applies the active occasion theme. */
 internal fun MainActivity.refreshBackground(force: Boolean = false) {
-    if (!islamic) return
-    val id = wantedBg()
-    if (force || "$id/$bgDim" != bgKey) rootFrame.background = makeBackdrop(id)
-    val s = season()
-    if (s != currentSeason) {
-        currentSeason = s
-        val base = currentBase ?: return
-        rootFrame.background = if (s == null) base else SeasonalBackdrop(base, s, resources.displayMetrics.density, ar)
+    if (islamic) {
+        val id = wantedBg()
+        if (force || "$id/$bgDim" != bgKey) rootFrame.background = makeBackdrop(id)
+    } else if (force || bgKey != "classic" || currentBase == null) {
+        rootFrame.background = makeClassicBackdrop()
     }
+    val theme = activeOccasionTheme()
+    val s = theme?.id
+    if (force || s != currentSeason) {
+        currentSeason = s
+        val base = currentBase
+        if (base != null) {
+            rootFrame.background = if (theme == null) base else SeasonalBackdrop(base, theme, resources.displayMetrics.density)
+        }
+    }
+    applyOccasionTheme(theme)
 }
 
 internal fun MainActivity.seasonMenu() {
     val on = prefs.getBoolean("seasonOn", true)
-    val keys = listOf("ramadan", "eid", "national")
-    val names = listOf(t("Ramadan lanterns", "فوانيس رمضان"), t("Eid stars", "نجوم العيد"), t("Qatar National Day", "اليوم الوطني لقطر"))
-    val items = arrayOf(if (on) t("✓ Automatic (on)", "✓ تلقائي (مُفعّل)") else t("Automatic (off)", "تلقائي (متوقف)")) + names.map { t("Preview: ", "معاينة: ") + it }
-    dialog().setTitle(t("Seasonal look", "المظهر الموسمي")).setItems(items) { _, w ->
-        if (w == 0) { prefs.edit().putBoolean("seasonOn", !on).apply(); seasonPreview = null }
-        else { seasonPreview = keys[w - 1]; seasonPreviewUntil = System.currentTimeMillis() + 60_000L
-               toast(t("Shown for one minute (Islamic theme)", "تظهر لمدة دقيقة (المظهر الإسلامي)")); scroll.smoothScrollTo(0, 0) }
+    val presets = OCCASION_PRESETS.values.toList()
+    val items = arrayOf(if (on) t("✓ Enabled (on)", "✓ مُفعّل") else t("Disabled (off)", "متوقف")) +
+        presets.map { t("Preview: ", "معاينة: ") + (if (ar) it.titleAr else it.titleEn) }
+    dialog().setTitle(t("Occasion themes", "ثيمات المناسبات")).setItems(items) { _, w ->
+        if (w == 0) {
+            prefs.edit().putBoolean("seasonOn", !on).apply()
+            seasonPreview = null
+        } else {
+            seasonPreview = presets[w - 1].id
+            seasonPreviewUntil = System.currentTimeMillis() + 60_000L
+            toast(t("Shown for one minute", "تظهر لمدة دقيقة"))
+            scroll.smoothScrollTo(0, 0)
+        }
         refreshBackground()
+        if (settingsView != null) fillSettings()
         handler.postDelayed({ refreshBackground() }, 61_000L)
     }.setNegativeButton(t("Close", "إغلاق"), null).show()
 }

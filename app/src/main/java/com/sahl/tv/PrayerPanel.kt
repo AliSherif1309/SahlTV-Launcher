@@ -66,6 +66,24 @@ internal fun MainActivity.cardBg(strong: Boolean, focused: Boolean, glow: Boolea
     setStroke(w, if (focused) GOLD else if (strong || glow) Color.argb(120, 227, 184, 92) else Color.argb(50, 227, 184, 92))
 }
 
+internal fun MainActivity.nextPrayerCardBg(focused: Boolean): GradientDrawable {
+    val theme = activeOccasionTheme() ?: return cardBg(true, focused)
+    val baseColors = if (focused) intArrayOf(Color.parseColor("#F51E4638"), Color.parseColor("#F5122E24"))
+                     else if (islamic) intArrayOf(Color.parseColor("#B00E211D"), Color.parseColor("#B8091714"))
+                     else intArrayOf(Color.parseColor("#E8102521"), Color.parseColor("#E80A1A17"))
+    val tinted = intArrayOf(
+        blendTintOverBase(baseColors[0], theme.primaryColor, theme.cardTintAlpha),
+        blendTintOverBase(baseColors[1], theme.primaryColor, theme.cardTintAlpha)
+    )
+    val borderColor = if (focused) GOLD else withAlpha(theme.secondaryColor, 130)
+    return GradientDrawable().apply {
+        orientation = GradientDrawable.Orientation.TOP_BOTTOM
+        colors = tinted
+        cornerRadius = dp(16).toFloat()
+        setStroke(if (focused) dp(3) else dp(2), borderColor)
+    }
+}
+
 internal fun MainActivity.card(strong: Boolean, onClick: () -> Unit) = LinearLayout(this).apply {
     isFocusable = true; isClickable = true; defaultFocusHighlightEnabled = false
     gravity = Gravity.CENTER_VERTICAL
@@ -94,7 +112,18 @@ internal fun MainActivity.buildPanel(): LinearLayout {
 
     // row 1: next prayer + countdown, then the five prayers
     prayRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
-    val hero = card(true) { prayerDialog() }.apply { minimumHeight = dp(82) }
+    val hero = card(true) { prayerDialog() }.apply {
+        minimumHeight = dp(82)
+        background = nextPrayerCardBg(false)
+        setOnFocusChangeListener { v, has ->
+            v.background = nextPrayerCardBg(has)
+            v.animate().cancel()
+            v.animate().scaleX(if (has) 1.02f else 1f).scaleY(if (has) 1.02f else 1f)
+                .translationZ(if (has) dp(8).toFloat() else 0f).setDuration(110).start()
+            if (has) scroll.smoothScrollTo(0, 0)
+        }
+    }
+    nextPrayerCard = hero
     val a = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     val lbl = iconLabel(GoldIcon.MOSQUE, t("Next prayer", "الصلاة القادمة")); nextLabelTv = lbl.getChildAt(1) as TextView
     a.addView(lbl)
