@@ -1,6 +1,7 @@
 {
-  "version": "1.27.16",
+  "version": "1.27.17",
   "en": [
+    "Unified TV-safe Occasion Themes (top ambient glow, decorative strip & pill, countdown badge, and Next Prayer card tint) with a persisted Settings toggle.",
     "Fixed TV edge clipping on focused cards, expanded overscan safe-area margins, and unified dashboard card spacing and row heights.",
     "Live HH:MM:SS prayer countdown, full-width All apps grid, spotlight focus without white, and safe-area top/bottom padding.",
     "Refined Sahl Gold spotlight focus without white borders and kept top-bar buttons and grid edges inside the TV safe area.",
@@ -24,6 +25,7 @@
     "Floating timer with optional cross-app overlay and improved Arabic prayer overlays"
   ],
   "ar": [
+    "تطوير ثيمات المناسبات بنظام موحّد وآمن لشاشات التلفاز (توهّج علوي، شريط وشارة علوية، شارة بجانب العدّاد، ولمسة لونية لبطاقة الصلاة القادمة) مع زر تفعيل في الإعدادات.",
     "إصلاح قص الحواف عند التركيز على البطاقات، وتوسيع هوامش أمان التلفاز، وتوحيد مسافات وارتفاعات بطاقات اللوحة العلوية.",
     "عدّاد صلاة مباشر بالساعات والدقائق والثواني، وتمديد شبكة كل التطبيقات بعرض الشاشة، وتمييز التركيز بدون إطارات بيضاء مع هوامش أمان علوية وسفلية.",
     "تحسين تمييز التركيز الذهبي بدون حدود بيضاء مع إبقاء أزرار الشريط العلوي والشبكة داخل حدود شاشة التلفاز.",
