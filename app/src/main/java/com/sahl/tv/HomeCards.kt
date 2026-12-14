@@ -107,7 +107,14 @@ internal fun MainActivity.buildWeather(): View {
     wxTemp = TextView(this).apply { textSize = 28f; setTextColor(Color.WHITE); setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)); includeFontPadding = false; setShadowLayer(10f, 0f, 1f, Color.BLACK) }
     wxLine = TextView(this).apply { textSize = 13f; setTextColor(Color.parseColor("#DCE6E2")); setShadowLayer(6f, 0f, 1f, Color.BLACK); maxLines = 1 }
     qaLine = TextView(this).apply { textSize = 13f; setTextColor(GOLD); setShadowLayer(6f, 0f, 1f, Color.BLACK); maxLines = 1 }
-    c.addView(wxTemp); c.addView(wxLine); c.addView(qaLine)
+    occasionBadge = OccasionBadgeView(this).apply { visibility = View.GONE }
+    val qaRow = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        clipChildren = false; clipToPadding = false
+    }
+    qaRow.addView(occasionBadge, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(6) })
+    qaRow.addView(qaLine)
+    c.addView(wxTemp); c.addView(wxLine); c.addView(qaRow)
     wxBox.addView(c)
     return wxBox
 }

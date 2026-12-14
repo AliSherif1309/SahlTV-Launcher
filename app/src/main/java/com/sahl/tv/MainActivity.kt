@@ -86,6 +86,7 @@ class MainActivity : Activity(), RemoteServer.Host {
     internal val panelReady get() = ::panel.isInitialized
     internal val adhkarCardReady get() = ::adhkarCard.isInitialized
     internal val wxBoxReady get() = ::wxBox.isInitialized
+    internal val occasionReady get() = ::occasionHeader.isInitialized
 
     internal class App(val pkg: String, val label: String, val banner: Drawable?, val icon: Drawable?, val tint: Int)
 
@@ -196,14 +197,30 @@ class MainActivity : Activity(), RemoteServer.Host {
         Prayer.load(this)
         val root = FrameLayout(this).also { rootFrame = it }.apply {
             clipChildren = false; clipToPadding = false
-            background = if (islamic) makeBackdrop(wantedBg()) else GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(BG_TOP, BG_BOTTOM)).also { bgKey = "classic" }
+            background = if (islamic) makeBackdrop(wantedBg()) else makeClassicBackdrop()
         }
-        val col = LinearLayout(this).apply {
+        val col = LinearLayout(this).also { mainCol = it }.apply {
             orientation = LinearLayout.VERTICAL
             layoutDirection = if (ar) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             setPadding(0, dp(28), 0, 0)   // TV safe area at top; horizontal safe gutter lives in child rows/scroll
             clipChildren = false; clipToPadding = false
         }
+        occasionHeader = FrameLayout(this).apply {
+            isFocusable = false; isClickable = false
+            setPadding(dp(48), 0, dp(48), dp(4))
+            clipChildren = false; clipToPadding = false
+            visibility = View.GONE
+        }
+        occasionStrip = OccasionStripView(this)
+        occasionHeader.addView(occasionStrip, FrameLayout.LayoutParams(MATCH_PARENT, dp(8), Gravity.CENTER_VERTICAL))
+        occasionPill = TextView(this).apply {
+            textSize = 11.5f; maxLines = 1; includeFontPadding = false
+            setPadding(dp(12), dp(2), dp(12), dp(2))
+            setShadowLayer(4f, 0f, 1f, Color.argb(180, 0, 0, 0))
+            isFocusable = false; isClickable = false
+        }
+        occasionHeader.addView(occasionPill, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER))
+        col.addView(occasionHeader, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         col.addView(buildTopBar())
         col.addView(buildNowBar())
         content = LinearLayout(this).apply {
@@ -421,6 +438,12 @@ class MainActivity : Activity(), RemoteServer.Host {
     // ------------------------------------------------------------------ Islamic panel: prayer countdown, Ramadan, Sunnah fasts
 
     internal lateinit var panel: LinearLayout
+    internal lateinit var mainCol: LinearLayout
+    internal lateinit var occasionHeader: FrameLayout
+    internal lateinit var occasionStrip: OccasionStripView
+    internal lateinit var occasionPill: TextView
+    internal lateinit var occasionBadge: OccasionBadgeView
+    internal lateinit var nextPrayerCard: LinearLayout
     internal lateinit var prayRow: LinearLayout
     internal lateinit var nextNameTv: TextView
     internal lateinit var nextCountTv: TextView
